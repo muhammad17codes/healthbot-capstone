@@ -10,7 +10,7 @@ HealthBot is an interactive patient education assistant designed to improve pati
 
 ```text
 healthbot-capstone/
-├── config.env.example                 # Template environment file for sharing
+├── config.env.example           # Template environment file for sharing
 ├── .gitignore                   # Ignored files and folders
 ├── requirements.txt             # Dependencies installed via uv
 ├── pyproject.toml               # Project metadata and Python version constraint
@@ -30,8 +30,7 @@ healthbot-capstone/
 ### 1. Prerequisites
 * Python 3.14 (or the version specified in `pyproject.toml`)
 * `uv` package manager
-* Active API keys for **Google Gemini** and **Tavily Search**
-I have used google-gemini-3.5-flash-lite and Tavily Search API.
+* Active API keys for **Google Gemini** (`gemini-3.5-flash-lite`) and **Tavily Search**
 
 ### 2. Create and Activate Virtual Environment
 Run the following commands from the project root directory:
@@ -61,7 +60,7 @@ Copy `config.env.example` to `config.env` in the root directory and add your API
 
 ```bash
 # Windows (PowerShell)
-Copy-Item .env.example .env
+Copy-Item config.env.example config.env
 
 # macOS / Linux
 cp config.env.example config.env
@@ -138,3 +137,8 @@ Three modular `StateGraph` workflows manage execution and human-in-the-loop paus
 * `build_research_to_summary_graph()`: Sequential pipeline (`START -> search -> summarize -> END`).
 * `build_quiz_and_grade_graph()`: Sequential pipeline (`START -> generate_quiz -> grade_answer -> END`) that pauses after `generate_quiz` in the UI/CLI to collect the user's answer before invoking `grade_answer`.
 * `build_post_grade_loop_graph()`: Compiled with a `MemorySaver()` checkpointer; uses conditional routing (`route_after_evaluation`) from `START` to branch either to `reset_state` (when `continue_session` is `True`) or `end_session` (when `continue_session` is `False`).
+
+## Links and Deployment
+
+* **GitHub Repository:** https://github.com/muhammad17codes/healthbot-capstone
+* **Live Streamlit Deployment:** https://healthbott.streamlit.app/
